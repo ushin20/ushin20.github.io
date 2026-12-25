@@ -17,13 +17,21 @@
 .paper-venue { margin-top: 6px; color: var(--muted); font-size: 13px; }
 .paper-authors { margin-top: 8px; color: var(--prose-ink); font-size: 13px; overflow-wrap: anywhere; }
 .paper-authors strong { color: var(--strong-ink); font-weight: 500; }
-.paper-prose { color: var(--prose-ink); font-size: 14px; line-height: 1.7; overflow-wrap: anywhere; }
+.paper-prose { margin-top: 56px; padding-top: 48px; border-top: 1px solid var(--line); color: var(--prose-ink); font-size: 14px; line-height: 1.7; overflow-wrap: anywhere; }
 .paper-prose > p { margin-top: 24px; white-space: pre-line; }
+.paper-prose > :first-child { margin-top: 0; }
+.paper-prose > .paper-summary { color: var(--strong-ink); font-size: 17px; line-height: 1.7; }
 .paper-section { margin-top: 48px; }
 .paper-section h2 { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; color: var(--strong-ink); font-size: 14px; font-weight: 600; line-height: 1.6; word-break: keep-all; }
 .paper-section h2::after { content: ""; flex: 1; min-width: 24px; height: 1px; background: var(--line); }
 .paper-section p { white-space: pre-line; }
 .paper-section p + p { margin-top: 16px; }
+.paper-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 24px 0 20px; padding: 20px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.paper-metrics dt { color: var(--muted); font-size: 12px; }
+.paper-metrics dd { margin: 6px 0 0; }
+.paper-metric-value { display: block; color: var(--strong-ink); font-size: 25px; font-weight: 500; line-height: 1.4; letter-spacing: -0.6px; font-variant-numeric: tabular-nums; }
+.paper-metric-detail { display: block; margin-top: 6px; color: var(--muted); font-size: 11px; line-height: 1.6; }
+.paper-section-note { color: var(--muted); font-size: 12px; line-height: 1.7; }
 .paper-figure { margin-top: 28px; }
 .paper-figure img { width: 100%; height: auto; }
 .paper-figure figcaption { margin-top: 10px; color: var(--muted); font-size: 12px; line-height: 1.6; }
@@ -45,6 +53,9 @@
 @media (max-width: 600px) {
   .paper-sidebar { padding-top: 44px; }
   .paper-main { padding-bottom: 56px; }
+  .paper-prose { margin-top: 44px; padding-top: 36px; }
   .paper-section { margin-top: 40px; }
   .paper-section h2 { margin-bottom: 20px; }
+  .paper-metrics { grid-template-columns: 1fr; gap: 16px; }
+  .paper-metrics > div + div { padding-top: 16px; border-top: 1px solid var(--line); }
 }

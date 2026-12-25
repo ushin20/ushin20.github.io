@@ -13,7 +13,55 @@
           "link": "https://doi.org/10.1145/3770855.3818125",
           "code": "https://github.com/ushin20/DRAMA",
           "id": "drama-kdd-2026",
-          "short_venue": "KDD"
+          "short_venue": "KDD",
+          "summary": "DRAMA uses device-level drift to decide how much an anomaly detector should trust relationships between devices and patterns in their history.",
+          "sections": [
+            {
+              "id": "idea",
+              "heading": "The idea",
+              "text": "Industrial devices change at different rates. A fixed balance between spatial and temporal information can become unreliable as operating conditions shift. DRAMA measures changes in each device's stored representations and uses them to adjust that balance."
+            },
+            {
+              "id": "method",
+              "heading": "Topology, memory, and drift",
+              "text": "Spatial attention combines process topology with learned behavioral similarity. A soft graph mask preserves known links while allowing additional relationships. In parallel, a memory buffer stores past device representations and retrieves relevant long-range context.\n\nDrift measured along each memory trajectory controls the fusion of spatial and temporal features. A decoder reconstructs the input, and reconstruction error and drift together produce per-device anomaly scores.",
+              "figure": {
+                "src": "./assets/papers/drama/system-overview.png",
+                "alt": "DRAMA combines topology-guided spatial attention and temporal attention over a memory buffer. Device-level drift controls feature fusion and contributes to the final anomaly score alongside reconstruction error.",
+                "width": 950,
+                "height": 990,
+                "caption": "Architecture from the paper (Fig. 1): topology, explicit memory, and drift-guided fusion connect device relationships with their history."
+              }
+            },
+            {
+              "id": "results",
+              "heading": "Key results",
+              "text": "Trained on normal data and evaluated on SWaT and WADI industrial datasets, plus SMAP and MSL spacecraft telemetry. The paper reports both point-adjusted and composite F1 to assess detection and temporal consistency.",
+              "metrics": [
+                {
+                  "value": "98.15%",
+                  "label": "SWaT point-adjusted F1",
+                  "detail": "Main offline protocol · Table 3"
+                },
+                {
+                  "value": "97.42%",
+                  "label": "WADI point-adjusted F1",
+                  "detail": "Main offline protocol · Table 3"
+                },
+                {
+                  "value": "85.55%",
+                  "label": "SWaT composite F1",
+                  "detail": "Time-wise precision and event-wise recall · Table 4"
+                }
+              ],
+              "note": "Point adjustment credits a detected anomaly interval. The main protocol selects score mixing and thresholds on test scores. With calibration using only normal training data, point-adjusted F1 is 95.56% on SWaT and 77.64% on WADI (Appendix D)."
+            },
+            {
+              "id": "scope",
+              "heading": "Scope",
+              "text": "The memory horizon matters: unseen but legitimate operating changes can raise false alarms, while very slow degradation may be absorbed into recent history. Early predictions also have less historical context available."
+            }
+          ]
         },
         {
           "year": "2026",
@@ -23,7 +71,55 @@
           "venue": "Annual Conference of the International Speech Communication Association (INTERSPEECH 2026)",
           "link": "https://www.isca-archive.org/interspeech_2026/heo26b_interspeech.html",
           "id": "legacy-codec-interspeech-2026",
-          "short_venue": "INTERSPEECH"
+          "short_venue": "INTERSPEECH",
+          "summary": "Legacy codec traces can survive neural audio transcoding. This work reads neural codec tokens to identify the earlier codec and compression setting.",
+          "sections": [
+            {
+              "id": "idea",
+              "heading": "The idea",
+              "text": "Audio may pass through a traditional codec before being compressed again by a neural codec. The second compression overlays new artifacts on the first. This work asks whether the original compression history remains identifiable in the resulting neural tokens."
+            },
+            {
+              "id": "method",
+              "heading": "From neural tokens to codec history",
+              "text": "Residual vector quantization (RVQ) represents audio with a sequence of codebook layers. A layer-causal Transformer models dependencies between these layers, an attentive aggregator selects informative layers over time, and a temporal Transformer captures longer-range compression signatures.\n\nThe combined features feed a classifier for codec identification, bitrate classification, or joint codec-and-bitrate identification.",
+              "figure": {
+                "src": "./assets/papers/tracing-codec/model-overview.png",
+                "alt": "RVQ token embeddings pass through a layer-causal Transformer, a dynamic layer-wise attentive aggregator, and a temporal context Transformer before source-codec classification.",
+                "width": 2015,
+                "height": 805,
+                "caption": "Model overview from the paper (Fig. 1): layer dependencies, selective aggregation, and temporal context reveal traces of earlier compression."
+              }
+            },
+            {
+              "id": "results",
+              "heading": "Key results",
+              "text": "Evaluated on VCTK speech compressed with MP3, AAC, Opus, Vorbis, or G.711, then transcoded by 48 kHz EnCodec. Speakers are separated across training, validation, and test sets.",
+              "metrics": [
+                {
+                  "value": "97.32%",
+                  "label": "Minimum codec accuracy",
+                  "detail": "Across four fixed-bitrate settings · Table 2"
+                },
+                {
+                  "value": "89.34%",
+                  "label": "Joint identification accuracy",
+                  "detail": "18 codec-and-bitrate classes · Table 4"
+                },
+                {
+                  "value": "+15.63 pp",
+                  "label": "Joint accuracy gain",
+                  "detail": "Over the CNN + MLP baseline at 73.71%"
+                }
+              ],
+              "note": "Fixed-bitrate tests cover 32, 64, 96, and 128 kbps, with corresponding VBR quality levels for Vorbis. They include a clean reference; G.711 appears only at 64 kbps. Joint identification also includes the clean reference."
+            },
+            {
+              "id": "scope",
+              "heading": "Scope",
+              "text": "The study uses speech and one neural codec. Generalization to other audio domains and neural codecs remains open. Distinguishing 96 from 128 kbps remains difficult for MP3 and Opus, where compression traces become less pronounced."
+            }
+          ]
         },
         {
           "year": "2025",
@@ -33,7 +129,55 @@
           "venue": "2025 5th International Conference on Robotics, Automation and Artificial Intelligence (RAAI 2025)",
           "link": "https://doi.org/10.1109/RAAI67517.2025.11423321",
           "id": "lcdtwin-raai-2025",
-          "short_venue": "RAAI"
+          "short_venue": "RAAI",
+          "summary": "LCDTwin turns sensor trends and actuator transitions into readable operating rules, so anomaly alerts explain which relationship was violated.",
+          "sections": [
+            {
+              "id": "idea",
+              "heading": "The idea",
+              "text": "An anomaly score alone can be difficult for an operator to interpret. LCDTwin uses a frozen language model to learn normal relationships between sensors and actuators, then checks new observations against these explicit rules."
+            },
+            {
+              "id": "method",
+              "heading": "From signals to rules",
+              "text": "Sensor readings are compressed into trends, while actuator activity is summarized as state durations and transitions. These descriptions, device information, and the current rule set form a structured prompt. Matching rules are consolidated as new context arrives; the language model's weights stay fixed.\n\nAt detection time, the model returns a decision, confidence, and an explanation of the violated rules. For example, a sudden drop in tank level can contradict the increase expected under the observed valve and pump states.",
+              "figure": {
+                "src": "./assets/papers/lcdtwin/system-overview.png",
+                "alt": "LCDTwin first compresses sensor trends and summarizes actuator transitions, then uses a frozen language model to build operating rules. During detection, new context and the learned rules produce an anomaly decision, confidence, and explanation.",
+                "width": 2172,
+                "height": 1240,
+                "caption": "Framework overview from the paper (Fig. 1): rule learning and anomaly detection share a frozen language model and an explicit rule set."
+              }
+            },
+            {
+              "id": "results",
+              "heading": "Key results",
+              "text": "Evaluated on five sensor and actuator variables from SWaT's raw-water intake process (P1). GPT-5-mini achieved the highest F1 among four frozen language-model backbones.",
+              "metrics": [
+                {
+                  "value": "0.67",
+                  "label": "Point-adjusted F1",
+                  "detail": "GPT-5-mini · Table II"
+                },
+                {
+                  "value": "1.00",
+                  "label": "Recall",
+                  "detail": "27 true positives · 0 false negatives"
+                },
+                {
+                  "value": "0.50",
+                  "label": "Precision",
+                  "detail": "27 true positives · 27 false positives"
+                }
+              ],
+              "note": "All three values are for GPT-5-mini. Point-adjusted evaluation credits an anomalous segment when any point within it is detected; these scores should be read with that evaluation setting in mind."
+            },
+            {
+              "id": "scope",
+              "heading": "Scope",
+              "text": "Evaluation is limited to one SWaT process. Short-lived fluctuations can trigger false alarms even when overall operation is normal; broader process coverage and better false-positive control remain future work."
+            }
+          ]
         }
       ]
     },
@@ -49,7 +193,55 @@
           "venue": "IEEE Access",
           "link": "https://ieeexplore.ieee.org/document/11769927",
           "id": "ICSDiag-2026",
-          "short_venue": "ACCESS"
+          "short_venue": "ACCESS",
+          "summary": "ICSDiag turns industrial alarms into evidence-linked investigation reports, with a fixed boundary between detection, candidate selection, and report validation.",
+          "sections": [
+            {
+              "id": "idea",
+              "heading": "The idea",
+              "text": "An alarm identifies unusual behavior, but operators also need plausible equipment targets and supporting evidence. ICSDiag builds a bounded set of investigation candidates from plant records and telemetry, then checks the report before release."
+            },
+            {
+              "id": "method",
+              "heading": "From alarms to validated reports",
+              "text": "Statistical models fitted on normal telemetry combine signal, actuator, command-feedback, conditional, and physical-response evidence into a fixed event record. The diagnoser uses this record, normal profiles, an asset registry, and a process graph to construct and score admissible candidates.\n\nAn optional language model selects one existing candidate identifier or abstains. Deterministic code adds alternatives, writes the report, and checks entities, paths, values, and evidence. Reports that fail validation are withheld.",
+              "figure": {
+                "src": "./assets/papers/icsdiag/diagnosis-overview.png",
+                "alt": "A fixed detector event and registered plant knowledge produce a candidate list. An optional language model selects a candidate identifier; deterministic code adds alternatives, writes the report, and validates it before release or withholding.",
+                "width": 2010,
+                "height": 970,
+                "caption": "Diagnosis architecture from the paper (Fig. 2). Candidate construction, report writing, and release checks remain outside the language model."
+              }
+            },
+            {
+              "id": "results",
+              "heading": "Key results",
+              "text": "Evaluated on SWaT, WADI, and HAI. Detection is measured separately from diagnosis, using both sample-level scores and one-to-one matching of overlapping events.",
+              "metrics": [
+                {
+                  "value": "0.956",
+                  "label": "SWaT point F1",
+                  "detail": "Event F1 0.939 · Table 4"
+                },
+                {
+                  "value": "0.921",
+                  "label": "WADI point F1",
+                  "detail": "Event F1 0.963 · Table 4"
+                },
+                {
+                  "value": "0.945",
+                  "label": "HAI point F1",
+                  "detail": "Event F1 1.000 · Table 4"
+                }
+              ],
+              "note": "Point scores use no point adjustment. In synthetic report tests, the validator rejected 1,056 single-error and 288 combined-error reports while accepting all 96 clean reports. These tests measure report compliance, not diagnosis accuracy."
+            },
+            {
+              "id": "scope",
+              "heading": "Scope",
+              "text": "Diagnosis depends on registered assets, valid graph paths, and target coverage in the candidate list. GPT-5.5 improved on the stored-score selector most on HAI, but did not exceed the best deterministic selector. Released reports support investigation; operator benefit still requires field evaluation."
+            }
+          ]
         },
         {
           "year": "2026",
@@ -59,7 +251,55 @@
           "venue": "Computers & Security",
           "link": "https://doi.org/10.1016/j.cose.2025.104725",
           "id": "kdprint-2025",
-          "short_venue": "C&S"
+          "short_venue": "C&S",
+          "summary": "KDPrint turns the way you enter a PIN into an image, adding passive user verification without another authentication step.",
+          "sections": [
+            {
+              "id": "idea",
+              "heading": "The idea",
+              "text": "A leaked PIN tells an attacker what to type. KDPrint also checks how it is typed: touch location, timing, and force provide behavioral cues for distinguishing the genuine user from an impostor."
+            },
+            {
+              "id": "method",
+              "heading": "From touches to images",
+              "text": "Keystroke features are standardized, reordered using a PIN-derived permutation, and smoothed with a buffer that emphasizes the latest input. Touch locations determine node positions; the remaining features determine size, color, and opacity. Connecting these nodes produces a graph-like image.\n\nDeep SVDD learns from genuine-user images and flags inputs that deviate from the learned pattern.",
+              "figure": {
+                "src": "./assets/papers/kdprint/encoding-examples.png",
+                "alt": "Three example encodings: an ideal user's points coincide at the center, a genuine user's points form a compact shape, and an impostor's points form a more dispersed shape.",
+                "width": 1067,
+                "height": 400,
+                "caption": "Example encodings from the paper (Fig. 5). Behavioral differences become visible as differences in image structure."
+              }
+            },
+            {
+              "id": "results",
+              "heading": "Key results",
+              "text": "Evaluated with 50 participants: 30 in the laboratory and 20 in field settings, including seated, standing, lying, and kiosk interactions.",
+              "metrics": [
+                {
+                  "value": "3.38%",
+                  "label": "Laboratory EER",
+                  "detail": "PIN-only leakage · Table 2"
+                },
+                {
+                  "value": "4.4%",
+                  "label": "Field EER",
+                  "detail": "Video-informed attacks · mean across four postures"
+                },
+                {
+                  "value": "14.88 ms",
+                  "label": "Model inference",
+                  "detail": "Raspberry Pi 4 · Table 8"
+                }
+              ],
+              "note": "EER is the equal error rate; lower is better. Under video-informed attacks, EER ranged from 3.30% standing to 7.39% at the kiosk (Table 4). Model inference time excludes the user's PIN entry."
+            },
+            {
+              "id": "scope",
+              "heading": "Scope",
+              "text": "KDPrint supplements PIN authentication. The study covers two device types and a limited participant group; long-term behavioral changes and generalization across devices remain open questions."
+            }
+          ]
         },
         {
           "year": "2025",
@@ -69,7 +309,55 @@
           "venue": "IEEE Embedded Systems Letters",
           "link": "https://doi.org/10.1109/LES.2025.3538013",
           "id": "homomorphic-anomaly-detection-2025",
-          "short_venue": "ESL"
+          "short_venue": "ESL",
+          "summary": "PPAD adapts anomaly detection to encrypted industrial data by learning small models of normal operating states.",
+          "sections": [
+            {
+              "id": "idea",
+              "heading": "The idea",
+              "text": "Cloud analysis can ease the computing burden on industrial control systems, but sensitive process data needs protection. This work uses CKKS homomorphic encryption to compute on encrypted data and designs a lightweight detector that avoids bootstrapping, a costly ciphertext refresh operation."
+            },
+            {
+              "id": "method",
+              "heading": "From process data to normal states",
+              "text": "Measurements are first grouped by pairs of subprocesses, then separated into operating states using discrete sensor and actuator values. A small autoencoder learns the analog measurements associated with each normal state, forming an allowlist. Square activations keep the model compatible with encrypted arithmetic.\n\nUnfamiliar states and reconstruction errors determine each pair's status. Votes across pairs determine the overall system decision.",
+              "figure": {
+                "src": "./assets/papers/ppad/system-overview.png",
+                "alt": "PPAD workflow: separate industrial measurements into subprocess pairs, train state-specific models on analog values, check known states and reconstruction errors for each pair, then combine pair decisions through voting.",
+                "width": 1025,
+                "height": 750,
+                "caption": "System overview from the paper (Fig. 1): two-stage data separation, state-specific models, and voting across subprocess pairs."
+              }
+            },
+            {
+              "id": "results",
+              "heading": "Key results",
+              "text": "Evaluated on SWaT, a water-treatment dataset with 51 sensors and actuators, and WADI, a water-distribution dataset with 127 elements. Homomorphic operations use CKKS through TenSEAL.",
+              "metrics": [
+                {
+                  "value": "0.81",
+                  "label": "SWaT F1 score",
+                  "detail": "Precision 99.09% · recall 68.26%"
+                },
+                {
+                  "value": "0.58",
+                  "label": "WADI F1 score",
+                  "detail": "Precision 62.83% · recall 54.59%"
+                },
+                {
+                  "value": "12",
+                  "label": "Multiplications",
+                  "detail": "Four-layer model · no bootstrapping during evaluation"
+                }
+              ],
+              "note": "F1 scores are reported in Table I; higher is better. Models were trained in plaintext and then evaluated with homomorphic encryption. The reported cosine similarity between plaintext and encrypted results was 99%."
+            },
+            {
+              "id": "scope",
+              "heading": "Scope",
+              "text": "Encrypted inference took 601 seconds on SWaT and 2,072 seconds on WADI (Table II). The approach targets offline analysis; further acceleration is needed for online anomaly detection."
+            }
+          ]
         }
       ]
     },

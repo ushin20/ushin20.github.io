@@ -131,6 +131,12 @@ function renderPaper(item, isPreprint) {
   const entries = [{ element: header, label: "Overview" }];
   const prose = document.createElement("div");
   prose.className = "paper-prose";
+  if (typeof item.summary === "string" && item.summary.trim()) {
+    const summary = document.createElement("p");
+    summary.className = "paper-summary";
+    summary.textContent = item.summary;
+    prose.append(summary);
+  }
   appendParagraphs(prose, item.body);
   if (typeof item.abstract === "string" && item.abstract.trim()) {
     const section = createSection("paper-abstract", "Abstract");
@@ -151,6 +157,35 @@ function renderPaper(item, isPreprint) {
     usedIds.add(id);
     const section = createSection(id, content.heading);
     appendParagraphs(section, content.text);
+    if (Array.isArray(content.metrics) && content.metrics.length) {
+      const metrics = document.createElement("dl");
+      metrics.className = "paper-metrics";
+      content.metrics.forEach(({ value, label, detail }) => {
+        const metric = document.createElement("div");
+        const term = document.createElement("dt");
+        term.textContent = label;
+        const description = document.createElement("dd");
+        const number = document.createElement("span");
+        number.className = "paper-metric-value";
+        number.textContent = value;
+        description.append(number);
+        if (detail) {
+          const context = document.createElement("span");
+          context.className = "paper-metric-detail";
+          context.textContent = detail;
+          description.append(context);
+        }
+        metric.append(term, description);
+        metrics.append(metric);
+      });
+      section.append(metrics);
+    }
+    if (content.note) {
+      const note = document.createElement("p");
+      note.className = "paper-section-note";
+      note.textContent = content.note;
+      section.append(note);
+    }
     if (content.figure?.src) {
       const figure = document.createElement("figure");
       figure.className = "paper-figure";
