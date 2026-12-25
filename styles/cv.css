@@ -40,6 +40,7 @@
 .intro-copy p + p { margin-top: 12px; }
 .cv-contact-links { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 12px; }
 .cv-contact-links a { padding: 5px 0; font-size: 13px; }
+.intro-copy a,
 .cv-contact-links a,
 .contact-section a,
 .education-advisor a,
@@ -53,6 +54,7 @@
   transition: text-decoration-color 150ms ease;
 }
 
+.intro-copy a:hover,
 .cv-contact-links a:hover,
 .contact-section a:hover,
 .education-advisor a:hover,
