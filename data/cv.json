@@ -132,6 +132,14 @@
     {
       "year": "2026",
       "month": null,
+      "title": "When a Correction Becomes the Reference: Diagnosing and Controlling Test-Time Adaptation in ICS Anomaly Detection",
+      "authors": "<strong>Kim, Y.</strong>, &amp; Shin, D.&dagger;",
+      "venue": "Under review",
+      "id": "correction-reference-2026"
+    },
+    {
+      "year": "2026",
+      "month": null,
       "title": "MARQ: A Reference-Conditioned Metric for Time-Series Anomaly Score Interfaces",
       "authors": "<strong>Kim, Y.</strong>, &amp; Shin, D.&dagger;",
       "venue": "Under review",
